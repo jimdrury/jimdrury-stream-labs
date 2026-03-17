@@ -1,0 +1,15 @@
+pre-commit:
+  commands:
+    lint:
+      glob: "*.{js,ts,jsx,tsx,json,css}"
+      run: yarn biome check --fix --staged --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+    format:
+      glob: "*.{js,ts,jsx,tsx,json,css}"
+      run: yarn biome format --write --staged --no-errors-on-unmatched {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    commitlint:
+      run: yarn commitlint --edit {1}
